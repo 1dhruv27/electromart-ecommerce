@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroMart | Shopping Cart</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="/index.html" class="logo">
+                <i class="fa-solid fa-bolt"></i> ElectroMart
+            </a>
+            <div class="search-container" style="visibility: hidden;"></div> 
+            <div class="nav-actions">
+                <a href="/login.html" class="nav-link" id="userAccountLink">
+                    <span class="nav-link-small" id="navGreeting">Hello, Sign in</span>
+                    <span class="nav-link-large" id="navAccountText">Account & Lists</span>
+                </a>
+    
+                <a href="#" class="nav-link" id="logoutBtn" style="display: none;" onclick="logoutUser(event)">
+                    <span class="nav-link-small">Secure</span>
+                    <span class="nav-link-large">Logout</span>
+                </a>
+
+                <a href="/orders.html" class="nav-link">
+                    <span class="nav-link-small">Returns</span>
+                    <span class="nav-link-large">& Orders</span>
+                </a>
+                <a href="/cart.html" class="cart-btn">
+                    <i class="fa-solid fa-cart-shopping cart-icon"></i>
+                    <span class="cart-count">0</span>
+                    <span class="cart-text">Cart</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container cart-layout">
+        <div class="cart-items-section">
+            <h2>Shopping Cart</h2>
+            <div class="cart-labels">
+                <span>Product</span>
+                <span>Price</span>
+                <span>Quantity</span>
+            </div>
+            <hr class="cart-divider">
+            
+            <div id="cartItemsContainer">
+                <p class="empty-cart-msg">Your cart is loading...</p>
+            </div>
+        </div>
+
+        <div class="order-summary-section">
+            <h3>Order Summary</h3>
+            <div class="summary-row">
+                <span>Items Subtotal:</span>
+                <span id="summarySubtotal">₹0</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping:</span>
+                <span class="free-shipping">FREE</span>
+            </div>
+            <hr class="cart-divider">
+            <div class="summary-row total-row">
+                <span>Order Total:</span>
+                <span id="summaryTotal">₹0</span>
+            </div>
+            <button class="checkout-btn" onclick="proceedToCheckout()">Proceed to Buy</button>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script>
+        // Initialize cart page rendering when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof renderCartPage === 'function') {
+                renderCartPage();
+            }
+        });
+    </script>
+</body>
+</html>

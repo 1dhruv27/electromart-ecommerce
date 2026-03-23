@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroMart | Admin Dashboard</title>
+    <style>
+        body { font-family: 'Inter', sans-serif; margin: 0; background-color: #f4f7f6; display: flex; height: 100vh; }
+        .sidebar { width: 250px; background-color: #131921; color: white; padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+        .sidebar h2 { color: #febd69; margin-top: 0; font-size: 24px; border-bottom: 1px solid #333; padding-bottom: 15px; }
+        .nav-btn { background: none; color: white; border: none; padding: 10px; text-align: left; cursor: pointer; font-size: 16px; border-radius: 5px; }
+        .nav-btn:hover { background-color: #232f3e; }
+        .nav-btn.active { background-color: #febd69; color: #131921; font-weight: bold; }
+        .main-content { flex-grow: 1; padding: 30px; overflow-y: auto; }
+        .section { display: none; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .section.active { display: block; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>⚡ ElectroMart Admin</h2>
+        <button class="nav-btn active" onclick="switchTab('orders')">📦 Manage Orders</button>
+        <button class="nav-btn" onclick="switchTab('products')">➕ Add Product</button>
+        <button class="nav-btn" onclick="window.location.href='/index.html'" style="margin-top: auto;">⬅️ Back to Store</button>
+    </div>
+
+    <div class="main-content">
+        
+        <div id="orders-section" class="section active">
+            <h2>Recent Orders</h2>
+            <p>We will build a table here to view all customer orders and change their status to "Shipped".</p>
+            <div id="adminOrdersList"></div>
+        </div>
+
+        <div id="products-section" class="section">
+            <h2>Add a New Product</h2>
+            <p>Fill out this form to add a new product directly to your database!</p>
+            
+            <form id="addProductForm" style="display: flex; flex-direction: column; gap: 15px; max-width: 500px; margin-top: 20px;">
+                <input type="text" id="addName" placeholder="Product Name (e.g., Samsung 65 Inch TV)" required style="padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                
+                <select id="addCategory" required style="padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                    <option value="">Select a Category</option>
+                    <option value="Televisions">Televisions</option>
+                    <option value="Refrigerators">Refrigerators</option>
+                    <option value="Fans">Ceiling Fans</option>
+                    <option value="Table Fans">Table Fans</option> <option value="Air Coolers">Air Coolers</option>
+                    <option value="LED Lights">LED Lights</option>
+                </select>
+                
+                <textarea id="addDescription" placeholder="Detailed Product Description" required style="padding: 10px; height: 100px; border: 1px solid #ccc; border-radius: 4px;"></textarea>
+                
+                <div style="display: flex; gap: 10px;">
+                    <input type="number" id="addPrice" placeholder="Price (₹)" required style="padding: 10px; width: 50%; border: 1px solid #ccc; border-radius: 4px;">
+                    <input type="number" id="addStock" placeholder="Stock Quantity" required style="padding: 10px; width: 50%; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                
+                <input type="text" id="addImageUrl" placeholder="Image Path (e.g., /images/new-tv.webp)" required style="padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                
+                <button type="submit" style="padding: 12px; background-color: #febd69; color: #131921; border: none; font-weight: bold; font-size: 16px; border-radius: 4px; cursor: pointer;">
+                    ➕ Save Product to Database
+                </button>
+            </form>
+            </div>
+
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            
+            // Show the clicked section
+            document.getElementById(tabName + '-section').classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

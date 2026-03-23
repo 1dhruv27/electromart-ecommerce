@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroMart | Product Details</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="/index.html" class="logo"><i class="fa-solid fa-bolt"></i> ElectroMart</a>
+            <div class="nav-actions">
+                <a href="/login.html" class="nav-link" id="userAccountLink">
+                    <span class="nav-link-small" id="navGreeting">Hello, Sign in</span>
+                    <span class="nav-link-large" id="navAccountText">Account & Lists</span>
+                </a>
+                <a href="#" class="nav-link" id="logoutBtn" style="display: none;" onclick="logoutUser(event)">
+                    <span class="nav-link-large">Logout</span>
+                </a>
+                <a href="/cart.html" class="cart-btn">
+                    <i class="fa-solid fa-cart-shopping cart-icon"></i>
+                    <span class="cart-count">0</span>
+                    <span class="cart-text">Cart</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container product-page-layout" style="padding-top: 40px; max-width: 1200px;">
+        
+        <div class="product-top-section">
+            <div class="product-image-large">
+                <img id="prodImage" src="" alt="Loading...">
+            </div>
+            
+            <div class="product-info-main">
+                <h1 id="prodName">Loading Product...</h1>
+                
+                <div class="product-rating-large">
+                    <span id="prodStars" style="color: #ffa41c;"></span>
+                    <span id="prodReviewCount" class="rating-count"></span>
+                </div>
+                
+                <hr class="cart-divider">
+                
+                <div class="product-price-large">
+                    <span class="currency">₹</span><span id="prodPrice" class="amount"></span>
+                </div>
+                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">Inclusive of all taxes</p>
+                
+                <div class="product-description" id="prodDesc"></div>
+                
+                <div class="stock-status" id="prodStock" style="margin: 20px 0; font-weight: 600;"></div>
+                
+                <div style="display: flex; gap: 15px; margin-top: 30px;">
+                    <input type="number" id="qtyInput" value="1" min="1" max="10" style="width: 60px; padding: 10px; border: 1px solid var(--border-color); border-radius: 4px;">
+                    <button class="add-to-cart-btn" id="addToCartBtn" style="max-width: 250px; padding: 15px; font-size: 16px;">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <hr class="cart-divider" style="margin: 50px 0;">
+
+        <div class="product-reviews-section">
+            <div class="review-form-container">
+                <h3>Write a Review</h3>
+                <form id="reviewForm" style="margin-top: 15px;">
+                    <label style="display:block; margin-bottom:5px;">Rating (1-5)</label>
+                    <select id="reviewRating" style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid var(--border-color); border-radius: 4px;">
+                        <option value="5">5 Stars - Excellent</option>
+                        <option value="4">4 Stars - Good</option>
+                        <option value="3">3 Stars - Average</option>
+                        <option value="2">2 Stars - Poor</option>
+                        <option value="1">1 Star - Terrible</option>
+                    </select>
+                    
+                    <label style="display:block; margin-bottom:5px;">Comment</label>
+                    <textarea id="reviewComment" rows="4" style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid var(--border-color); border-radius: 4px;" required placeholder="What did you like or dislike?"></textarea>
+                    
+                    <button type="submit" class="auth-btn" style="width: auto; padding: 10px 30px;">Submit Review</button>
+                </form>
+            </div>
+
+            <div class="reviews-list-container">
+                <h3>Customer Reviews</h3>
+                <div id="reviewsList" style="margin-top: 20px;">
+                    <p style="color: var(--text-muted);">Loading reviews...</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/product.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroMart | Premium Home Appliances</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-bolt"></i> ElectroMart
+            </div>
+            
+            <div class="search-container">
+                <select class="search-category">
+                    <option value="all">All</option>
+                    <option value="Televisions">TVs</option>
+                    <option value="Refrigerators">Refrigerators</option>
+                    <option value="Fans">Fans</option>
+                    <option value="Table Fans">Table Fans</option>
+                    <option value="Air Coolers">Air Coolers</option>
+                    <option value="LED Lights">LED Lights</option>
+                </select>
+                <input type="text" class="search-input" placeholder="Search for appliances, electronics and more...">
+                <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <div class="nav-actions">
+                <a href="/login.html" class="nav-link" id="userAccountLink">
+                    <span class="nav-link-small" id="navGreeting">Hello, Sign in</span>
+                    <span class="nav-link-large" id="navAccountText">Account & Lists</span>
+                </a>
+    
+                <a href="#" class="nav-link" id="logoutBtn" style="display: none;" onclick="logoutUser(event)">
+                    <span class="nav-link-small">Secure</span>
+                    <span class="nav-link-large">Logout</span>
+                </a>
+
+                <a href="/orders.html" class="nav-link">
+                    <span class="nav-link-small">Returns</span>
+                    <span class="nav-link-large">& Orders</span>
+                </a>
+                <a href="/cart.html" class="cart-btn">
+                    <i class="fa-solid fa-cart-shopping cart-icon"></i>
+                    <span class="cart-count">0</span>
+                    <span class="cart-text">Cart</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="hero-banner">
+        <div class="hero-content">
+            <h2>Upgrade Your Home This Summer</h2>
+            <p>Get great deals on your electronic needs this Summer !</p>
+            <button class="shop-now-btn">Shop Now</button>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="filter-section">
+                <h3>Categories</h3>
+                <ul class="category-list" style="list-style: none; padding: 0;">
+                    <li><label><input type="checkbox" class="sidebar-category-cb" value="Fans"> Fans</label></li>
+                    <li><label><input type="checkbox" class="sidebar-category-cb" value="Televisions"> Televisions</label></li>
+                    <li><label><input type="checkbox" class="sidebar-category-cb" value="Refrigerators"> Refrigerators</label></li>
+                    <li><label><input type="checkbox" class="sidebar-category-cb" value="Air Coolers"> Air Coolers</label></li>
+                    <li><label><input type="checkbox" class="sidebar-category-cb" value="Table Fans"> Table Fans</label></li>
+                    <li><label><input type="checkbox" class="sidebar-category-cb" value="LED Lights"> LED Lights</label></li>
+                </ul>
+            </div>
+
+            <div class="filter-section" style="margin-top: 20px;">
+                <h3>Price Range</h3>
+                <input type="range" id="priceRange" min="0" max="100000" step="1000" value="100000" style="width: 100%;">
+                <p style="font-size: 14px; margin-top: 5px; color: var(--text-muted);">
+                    Up to: ₹<span id="priceDisplay">100,000</span>
+                </p>
+            </div>
+        </aside>
+
+        <main class="product-grid" id="productGrid">
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="https://images.unsplash.com/photo-1585227870956-6187514be0e5?auto=format&fit=crop&q=80&w=300" alt="Smart LED TV">
+                </div>
+                <div class="product-details">
+                    <h4 class="product-title">Ultra HD 4K Smart LED TV - 55 inch display with Dolby Vision</h4>
+                    <div class="product-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                        <span class="rating-count">(1,245)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="currency">₹</span><span class="amount">34,999</span>
+                    </div>
+                    <p class="delivery-info">FREE Delivery by <strong>Tomorrow</strong></p>
+                    <button class="add-to-cart-btn">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="https://images.unsplash.com/photo-1570174005872-cb7df341ed08?auto=format&fit=crop&q=80&w=300" alt="Refrigerator">
+                </div>
+                <div class="product-details">
+                    <h4 class="product-title">Double Door Frost Free Refrigerator - 250L</h4>
+                    <div class="product-rating">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-regular fa-star"></i>
+                        <span class="rating-count">(856)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="currency">₹</span><span class="amount">22,490</span>
+                    </div>
+                    <p class="delivery-info">FREE Delivery by <strong>Thursday</strong></p>
+                    <button class="add-to-cart-btn">Add to Cart</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ElectroMart | Secure Checkout</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+    <header class="navbar" style="justify-content: center;">
+        <a href="/index.html" class="logo">
+            <i class="fa-solid fa-bolt"></i> ElectroMart Checkout
+        </a>
+    </header>
+
+    <div class="main-container cart-layout">
+        <div class="cart-items-section">
+            <h2>1. Delivery Address</h2>
+            <form id="checkoutForm" class="checkout-form">
+                <div class="form-row">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Full Name</label>
+                        <input type="text" id="fullName" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Mobile Number</label>
+                        <input type="tel" id="phone" required pattern="[0-9]{10}">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Flat, House no., Building, Company, Apartment</label>
+                    <input type="text" id="addressLine" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group" style="flex: 1;">
+                        <label>City</label>
+                        <input type="text" id="city" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>State</label>
+                        <input type="text" id="state" required>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Pincode</label>
+                        <input type="text" id="pincode" required pattern="[0-9]{6}">
+                    </div>
+                </div>
+
+                <hr class="cart-divider" style="margin: 30px 0;">
+
+                <h2>2. Payment Method</h2>
+                <div class="payment-methods">
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="UPI" checked>
+                        <span><strong>Pay Now (UPI / Cards / NetBanking)</strong> - Secure via Razorpay</span>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="paymentMethod" value="COD">
+                        <span><strong>Cash on Delivery (COD)</strong></span>
+                    </label>
+                </div>
+
+                <button type="submit" class="checkout-btn" style="margin-top: 20px; font-size: 16px;">Place Order & Pay</button>
+            </form>
+        </div>
+
+        <div class="order-summary-section">
+            <h3>Order Summary</h3>
+            <div id="checkoutItemsList" style="margin-bottom: 15px; font-size: 14px; color: var(--text-muted);">
+                </div>
+            <hr class="cart-divider">
+            <div class="summary-row">
+                <span>Items Subtotal:</span>
+                <span id="checkoutSubtotal">₹0</span>
+            </div>
+            <div class="summary-row">
+                <span>Delivery:</span>
+                <span class="free-shipping">FREE</span>
+            </div>
+            <hr class="cart-divider">
+            <div class="summary-row total-row">
+                <span>Order Total:</span>
+                <span id="checkoutTotal">₹0</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/checkout.js"></script>
+</body>
+</html>
